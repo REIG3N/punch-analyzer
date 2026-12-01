@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CVBoxing
+Comment=Analyse de frappe en boxe à partir d'une vidéo
+Exec=/home/ryanb/Projects/punch-analyzer/.venv/bin/cvboxing
+Icon=video-x-generic
+Terminal=false
+Categories=Utility;Video;

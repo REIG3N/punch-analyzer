@@ -33,3 +33,4 @@ scipy==1.17.1
 pandas==3.0.6
 six==1.17.0
 sounddevice==0.5.5
+gradio==6.32.0
