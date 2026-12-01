@@ -22,6 +22,8 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
+ffmpeg doit être installé sur la machine (`sudo pacman -S ffmpeg`, `sudo apt install ffmpeg`) : l'interface web s'en sert pour réencoder la vidéo annotée.
+
 `pip install -e .` installe le paquet `punch_analyzer` (layout `src/`) en mode éditable, pour que `python -m punch_analyzer.<module>` fonctionne depuis n'importe quel répertoire sans manipuler `PYTHONPATH`.
 
 Le modèle MediaPipe (`pose_landmarker_full.task`) n'est pas versionné dans ce repo — à télécharger depuis [la documentation officielle MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/python) et placer dans `data/`.
@@ -54,6 +56,26 @@ python -m punch_analyzer.combo_comparator --video video/ma_video.mp4 --combos da
 # retoucher un seuil
 python -m punch_analyzer.signal_inspector --help
 ```
+
+## Interface web
+
+Une interface Gradio permet d'envoyer une vidéo sans passer par la ligne de commande : elle renvoie la vidéo annotée (squelette, coups détectés), les chiffres de la séance (coups confirmés, répartition gauche / droite, vitesse max), la chronologie des coups et le tableau des coups. La courbe d'extension des bras reste disponible en détail.
+
+```bash
+pip install -e .   # une fois, dans le venv : installe la commande cvboxing
+cvboxing           # ouvre http://127.0.0.1:7860 dans le navigateur
+```
+
+Pour l'avoir dans le lanceur d'applications (Linux) :
+
+```bash
+cp packaging/cvboxing.desktop ~/.local/share/applications/
+```
+
+- `analysis_pipeline.py` enchaîne les modules existants (extraction, détection, rendu) et écrit la vidéo annotée en mp4 H.264 (réencodage avec ffmpeg).
+- `web_app.py` contient uniquement l'interface (thème Everforest).
+- `examples/directs_14s.mp4` : extrait de 14 s fourni comme exemple.
+- Le calcul tourne sur CPU : environ 2 s de traitement par seconde de vidéo.
 
 ## Limites connues
 
